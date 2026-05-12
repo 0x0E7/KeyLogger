@@ -63,3 +63,38 @@ $RECYCLE.BIN/
 *.lnk
 
 # End of https://www.toptal.com/developers/gitignore/api/rust,visualstudiocode,windows
+# WDK / Driver build artifacts
+*.sys
+*.cat
+*.cer
+*.pfx
+*.pvk
+*.spc
+DriverCertificate.*
+TestCert.*
+
+# windows-drivers-rs / wdk-build
+wdk-build/
+*.inf.bak
+
+# CMake / Ninja
+build/
+out/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+compile_commands.json
+.ninja_deps
+.ninja_log
+.vs/
+
+# Hyper-V VM artifacts that may end up here during dev
+*.vhdx
+*.vhd
+*.checkpoint
+
+# Claude Code
+.claude/**
+
+# Cargo
+.cargo/**

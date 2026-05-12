@@ -1,0 +1,11 @@
+[build]
+target = "x86_64-pc-windows-msvc"
+
+# Kernel mode requires the C runtime to be linked statically — there is no
+# dynamic CRT available at IRQL >= PASSIVE_LEVEL. wdk-build refuses to configure
+# the build (returns ConfigError::StaticCrtNotEnabled) without this flag.
+#
+# This applies to all targets in the workspace including the loader binary,
+# which is harmless: it just produces a standalone .exe with the CRT inlined.
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]

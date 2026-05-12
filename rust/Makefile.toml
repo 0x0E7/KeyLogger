@@ -1,0 +1,29 @@
+extend = "driver/Makefile.toml"
+
+# Top-level cargo-make tasks. Use `cargo make` from the workspace root.
+#
+# Common workflow:
+#   cargo make build              # builds driver + loader
+#   cargo make build-driver       # driver only (.sys + .pdb in target/)
+#   cargo make build-loader       # usermode loader CLI
+#   cargo make package            # produces a deployable folder with .sys + .inf + signing scripts
+#
+# Driver-specific tasks (from driver/Makefile.toml):
+#   cargo make --cwd driver       # full WDK build pipeline (compile -> stampinf -> sign)
+
+[config]
+default_to_workspace = false
+
+[tasks.build]
+description = "Build driver and loader"
+dependencies = ["build-driver", "build-loader"]
+
+[tasks.build-driver]
+description = "Build the kernel driver (.sys)"
+command = "cargo"
+args = ["make", "--cwd", "driver", "default"]
+
+[tasks.build-loader]
+description = "Build the usermode loader CLI"
+command = "cargo"
+args = ["build", "--release", "-p", "loader"]

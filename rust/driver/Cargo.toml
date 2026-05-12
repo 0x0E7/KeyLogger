@@ -1,0 +1,22 @@
+[package]
+name = "keyloggerflt"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "WDM keyboard upper-filter driver — captures keystrokes to disk via IOCTL-controlled recording"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+wdk         = "0.3"
+wdk-sys     = "0.3"
+wdk-alloc   = "0.3"
+wdk-panic   = "0.3"
+
+[build-dependencies]
+wdk-build   = "0.3"
+
+[package.metadata.wdk.driver-model]
+driver-type = "WDM"
